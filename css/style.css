@@ -1,0 +1,975 @@
+:root {
+    --main-purple: #8b3dff;
+    --light-purple: rgba(139, 61, 255, 0.1);
+        --main-purple: #8b3dff;
+    --main-orange: #ff8a00;
+}
+
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+
+.navbar .nav-link {
+    color: #555 !important;
+  
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+    
+}
+
+
+.navbar .nav-link.active.custom-active {
+    color: #8b3dff !important;
+    /
+    border-bottom: 2px solid #8b3dff !important;
+    
+}
+
+
+
+.navbar .nav-item:not(:nth-child(2)) .nav-link:hover {
+    color: #8b3dff !important;
+}
+
+/* 3. حركة الخط الوهمي اللي بيتسحب من الشمال لليمين */
+/* بنقول للكود: ارسم خط تحت كل اللينكات ما عدا الهوم (رقم 1) والبروبرتيز (رقم 2) */
+.navbar .nav-item:not(:nth-child(1)):not(:not(:nth-child(2))) .nav-link:not(.active)::after {
+    /* ملحوظة: كتبت الشرط ده بدقة عشان يستثني المطلوب بالظبط */
+}
+
+/* الكود المباشر لحركة السحب */
+.navbar .nav-item:not(:nth-child(1)):not(:nth-child(2)) .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    /* الطول في الأول صفر */
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #8b3dff;
+    transition: width 0.3s ease-in-out;
+    /* سرعة السحبة */
+}
+
+/* لما نلمس بالماوس الخط يطول يبقى 100% */
+.navbar .nav-item:not(:nth-child(1)):not(:nth-child(2)) .nav-link:hover::after {
+    width: 100%;
+}
+
+/* تنسيق اللوجو عشان يكون واضح */
+.navbar-brand {
+    letter-spacing: -0.5px;
+}
+
+
+
+@media (max-width: 992px) {
+
+  
+    .navbar-collapse {
+        margin-left: -12px;
+        margin-right: -12px;
+        padding: 0;
+        border-top: 1px solid #eee;
+        margin-top: 10px;
+        background-color: #fff !important;
+    }
+
+    
+    .navbar .nav-link {
+        width: 100% !important;
+        text-align: left !important;
+        padding: 15px 25px !important;
+        display: block !important;
+        background-color: transparent !important;
+        
+        color: #555 !important;
+        border: none !important;
+    }
+
+    
+    .navbar .nav-item .nav-link:hover,
+    .navbar .nav-item .nav-link:focus,
+    .navbar .nav-item .nav-link:active {
+        background-color: #f3ebff !important;
+        
+        color: #8b3dff !important;
+        
+        text-decoration: none !important;
+    }
+
+
+    .navbar .nav-link.active.custom-active {
+        background-color: transparent !important;
+        color: #555 !important;
+        border: none !important;
+    }
+
+    /* وكمان نأكد إن الهوم لما يتعمل عليه هوفر ياخد اللون */
+    .navbar .nav-link.active.custom-active:hover {
+        background-color: #f3ebff !important;
+        color: #8b3dff !important;
+    }
+
+    
+    .dropdown-toggle::after,
+    .navbar .nav-item .nav-link::after {
+        display: none !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-section {
+    position: relative;
+    padding: 80px 0;
+    background: linear-gradient(to right, rgba(139, 61, 255, 0.75), rgba(81, 28, 165, 0.9)),
+        url('../img/imgi_59_4a713135fa-60a8ac99fc66b07ce395.png') center/cover no-repeat;
+    min-height: 95vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-description {
+    max-width: 800px;
+}
+
+/* تعديل الـ Focus لجعل التجربة أفضل */
+.search-input:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: #8b3dff !important;
+    box-shadow: 0 0 0 0.25rem rgba(139, 61, 255, 0.25) !important;
+    outline: none;
+}
+
+/* تنسيق الـ Input Group للأيقونة عشان متبوظش الـ Radius */
+.search-input-group .input-group-text {
+    border-right: none;
+    background-color: #fff;
+}
+
+.btn-search {
+    background-color: #8b3dff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+    background-color: #722ed1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 61, 255, 0.4);
+}
+
+.stats h2 {
+    letter-spacing: -1px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- المتغيرات --- */
+:root {
+    --main-purple: #8b3dff;
+    --light-purple: rgba(139, 61, 255, 0.1);
+    --bg-badge: #f5f0ff;
+}
+
+/* --- الهيدر والخطوط المتدرجة --- */
+.header-badge-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.header-line {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--main-purple), transparent);
+    opacity: 0.5;
+}
+
+.premium-badge {
+    background-color: var(--bg-badge) !important;
+    color: var(--main-purple);
+    border: 1px solid #e9ddff;
+    padding: 10px 22px !important;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    background: linear-gradient(90deg, var(--main-purple), #ff8a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3.5rem;
+}
+
+/* --- ستايل الكارد --- */
+.property-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* التأثير المطلوب: الصورة بس اللي بتكبر لما تلمس الكارد */
+.property-card:hover .property-img {
+    transform: scale(1.1);
+    transition: transform 0.7s ease;
+}
+
+.img-wrapper {
+    height: 260px;
+}
+
+.property-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* السكيل للصورة فقط عند هوفر الكارد */
+.property-card:hover .property-img {
+    transform: scale(1.1);
+}
+
+.status-badge {
+    background-color: var(--main-purple) !important;
+}
+
+/* زرار القلب */
+.favorite-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: #adb5bd;
+    transition: all 0.3s ease;
+}
+
+.favorite-btn:hover {
+    color: #ff4d4d !important;
+    background-color: white !important;
+    transform: scale(1.1);
+}
+
+/* محتوى الكارد */
+.price-tag {
+    color: var(--main-purple);
+}
+
+.card-subtitle {
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+
+.schedule-badge {
+    background-color: var(--light-purple);
+    color: var(--main-purple);
+    cursor: default;
+    border-radius: 8px;
+    transition: none;
+}
+
+/* زرار View All */
+.btn-primary-custom {
+    background-color: var(--main-purple);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #722ed1;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(139, 61, 255, 0.3);
+}
+
+.agent-img {
+    object-fit: cover;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991.98px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .col-12 {
+        margin-bottom: 10px;
+    }
+
+    .img-wrapper {
+        height: 300px;
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+.description-p {
+    max-width: 600px;
+}
+
+.header-badge-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.header-line {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--main-purple), transparent);
+    opacity: 0.5;
+}
+
+.premium-badge {
+    background-color: #f5f0ff !important;
+    color: var(--main-purple);
+    border: 1px solid #e9ddff;
+    padding: 10px 22px !important;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    background: linear-gradient(90deg, var(--main-purple), #ff8a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3.5rem;
+}
+
+/* --- نظام الـ Tabs --- */
+.custom-services-tabs {
+    border-bottom: 1px solid #eee;
+}
+
+.custom-services-tabs .nav-link {
+    color: #666;
+    background: none !important;
+    font-weight: 600;
+    padding: 15px 25px;
+    border-radius: 0;
+    position: relative;
+    border: none;
+}
+
+.custom-services-tabs .nav-link.active {
+    color: var(--main-purple) !important;
+}
+
+.custom-services-tabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--main-purple);
+}
+
+
+.feature-icon {
+    min-width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+
+.icon-purple {
+    background-color: #f5f0ff !important;
+}
+
+.icon-purple i {
+    color: var(--main-purple) !important;
+}
+
+.purple-text {
+    color: var(--main-purple) !important;
+}
+
+
+.icon-green {
+    background-color: #e8f5e9 !important;
+}
+
+.icon-green i {
+    color: #198754 !important;
+}
+
+.green-text {
+    color: #198754 !important;
+}
+
+
+.btn-primary-custom {
+    background-color: var(--main-purple);
+    color: white !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #722ed1 !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(139, 61, 255, 0.3);
+}
+
+.btn-green-custom {
+    background-color: #198754;
+    color: white !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-green-custom:hover {
+    background-color: #146c43 !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(25, 135, 84, 0.2);
+}
+
+
+.success-card {
+    min-width: 130px;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* التنسيق الذهبي (Investing) */
+.icon-gold {
+    background-color: #fff9e6 !important;
+}
+
+.icon-gold i {
+    color: #b8860b !important;
+}
+
+.gold-text {
+    color: #b8860b !important;
+}
+
+.btn-gold-custom {
+    background-color: #b8860b;
+    color: white !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-gold-custom:hover {
+    background-color: #966d08 !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(184, 134, 11, 0.2);
+}
+
+/* التنسيق الأزرق (Commercial) */
+.icon-blue-light {
+    background-color: #eef2ff !important;
+}
+
+.icon-blue-light i {
+    color: #4361ee !important;
+}
+
+
+.btn-commercial-custom {
+    background-color: var(--main-purple);
+    color: white !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-commercial-custom:hover {
+    background-color: #722ed1 !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(139, 61, 255, 0.3);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* تنسيق السكشن الأساسي */
+.testimonials-section {
+    background-color: #5d179b; 
+    padding: 100px 0 140px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* تنسيق الهيدر والخطوط الملونة */
+.header-line {
+    height: 2px;
+    width: 60px;
+    margin: 0 15px;
+}
+.line-left { background: linear-gradient(to left, #ffcc33, transparent); }
+.line-right { background: linear-gradient(to right, #e0aaff, transparent); }
+
+.client-stories-badge {
+    background-color: #f3f0ff !important;
+    color: #5d179b !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* العنوان الرئيسي باللون الأبيض الصريح */
+.mains-title {
+    font-size: 3.5rem;
+    color: #ffffff !important; /* تأكيد اللون الأبيض */
+    letter-spacing: -1px;
+}
+
+.sub-title {
+    font-size: 1.2rem;
+    color: #ffffff;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+
+.testimonial-card {
+    max-width: 850px;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.profile-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border: 2px solid #eee;
+}
+
+/* أزرار التنقل الجانبية */
+.custom-ctrl {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.custom-ctrl:hover { background: rgba(255, 255, 255, 0.3); }
+.carousel-control-prev.custom-ctrl { left: 2%; }
+.carousel-control-next.custom-ctrl { right: 2%; }
+
+/* تنسيق الدوائر (Indicators) */
+.custom-dots {
+    bottom: -60px; /*  الدوائر تحت السكشن       */
+}
+
+.custom-dots button {
+    width: 12px !important;
+    height: 12px !important;
+    border-radius: 50% !important; /* تحويلها لدوائر بدلاً من مستطيلات */
+    background-color: rgba(255, 255, 255, 0.4) !important; 
+    border: none !important;
+    margin: 0 5px !important;
+    transition: all 0.3s ease;
+}
+
+.custom-dots button.active {
+    background-color: white !important;
+    border-radius: 10px !important;
+}
+
+/* الموبايل */
+@media (max-width: 768px) {
+    .main-title { font-size: 2.2rem; }
+    .header-line { width: 30px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.faq-section {
+    background-color: #f8f9fa;
+    padding: 80px 0;
+}
+
+.help-center-badge {
+    background-color: #f3f0ff !important;
+    color: #5d179b !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.faq-main-title {
+    font-size: 3rem;
+    color: #8a2be2; 
+}
+
+
+.custom-accordion .accordion-item {
+    transition: all 0.3s ease;
+}
+
+.custom-accordion .accordion-button {
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    font-size: 1.1rem;
+}
+
+
+
+
+.custom-accordion .accordion-button::after {
+    background-size: 1rem;
+}
+
+
+.custom-accordion .accordion-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.contact-section {
+    background-color: #f8f9fa;
+    padding: 80px 0;
+}
+
+/* 1. Header & Badge */
+.header-badge-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+.header-line {
+    height: 1.5px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--main-purple), transparent);
+}
+.premium-badge {
+    background-color: #f3ebff;
+    color: var(--main-purple);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(139, 61, 255, 0.1);
+}
+.main-title {
+    background: linear-gradient(90deg, #8b3dff 0%, #ff8a00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* 2. Quick Contact Cards */
+.quick-card {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 30px;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    height: 100%;
+}
+.quick-card:hover { transform: translateY(-10px); }
+.quick-icon {
+    width: 65px; height: 65px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: white;
+    margin-bottom: 25px;
+}
+.bg-purple-grad { background: linear-gradient(135deg, #8b3dff, #b279ff); }
+.bg-pink-grad { background: linear-gradient(135deg, #d83aff, #f53dff); }
+.bg-orange-grad { background: linear-gradient(135deg, #ff8a00, #ffb35a); }
+.bg-blue-grad { background: linear-gradient(135deg, #4d61ff, #828fff); }
+
+/* 3. Main Form & Sidebar */
+.contact-main-card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+}
+.icon-box-fixed {
+    min-width: 45px; height: 45px;
+    background-color: #f3ebff;
+    color: var(--main-purple);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    margin-right: 20px;
+}
+.social-sidebar-card {
+    background: var(--main-purple);
+    border-radius: 25px;
+    padding: 30px;
+    color: white;
+    margin-top: 30px;
+}
+.social-link-white {
+    width: 42px; height: 42px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.social-link-white:hover { background: white; color: var(--main-purple); }
+
+/* 4. Privacy & Form Inputs */
+.form-control, .form-select {
+    border: 1px solid #eee; padding: 12px 20px;
+    border-radius: 10px; background-color: #fcfcfc;
+}
+.privacy-area {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Elite Homes Footer Section --- */
+.main-footer {
+    background-color: var(--main-purple); 
+    color: white;
+    padding: 60px 0 30px;
+    position: relative;
+}
+
+.footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.footer-brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.copyright-text {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* أيقونات التواصل الاجتماعي في الفوتر */
+.footer-social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-social-btn:hover {
+    background: white;
+    color: var(--main-purple);
+    transform: translateY(-3px);
+}
+
+/* الخط الفاصل الرفيع */
+.footer-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 30px 0;
+    width: 100%;
+}
+
+/* النص السفلي Made with Love */
+.footer-bottom-text {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.heart-icon {
+    color: #ff4d4d;
+    margin: 0 5px;
+}
+
+
+@media (max-width: 991.98px) {
+    .header-badge-container {
+        margin-top: 20px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    
+    .contact-main-card, .social-sidebar-card {
+        margin-bottom: 20px;
+    }
+    
+    .contact-main-wrapper {
+        padding: 25px; 
+    }
+}
+
+
+@media (max-width: 767.98px) {
+    
+    .footer-top-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .footer-social-links {
+        justify-content: center;
+    }
+
+    
+    .quick-card {
+        text-align: center; 
+    }
+    
+    .quick-icon {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+
+    .contact-item-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .contact-item-row .icon-box-fixed {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
